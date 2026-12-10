@@ -57,7 +57,6 @@
             <a href="{{ route('katalog.index') }}">
                 <i class="fas fa-store"></i> Katalog
             </a>
-
             
         @php
             $jumlahKeranjang = collect(session('keranjang', []))->sum('jumlah');
@@ -76,7 +75,12 @@
             ">
                 {{ $jumlahKeranjang }}
             </span>
+            </a>
+            @auth
+        <a href="{{ route('profile.edit') }}">
+            <i class="fas fa-user"></i> Profil
         </a>
+    @endauth
         <form method="POST" action="{{ route('logout') }}"
       style="display: inline; margin-left: 20px;">
     @csrf

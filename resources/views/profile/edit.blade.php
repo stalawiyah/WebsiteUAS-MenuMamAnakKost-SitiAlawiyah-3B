@@ -1,5 +1,5 @@
 
-@extends('layouts.admin')
+@extends(auth()->user()->role === 'admin' ? 'layouts.admin' : 'layouts.pengunjung')
 
 @section('content')
 
